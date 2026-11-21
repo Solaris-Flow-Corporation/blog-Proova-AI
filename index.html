@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Proova AI — Reputação Digital e SEO Local para Clínicas</title>
+  <meta name="description" content="Estratégias práticas de Google Meu Negócio, gestão de avaliações e captação de pacientes para clínicas médicas e odontológicas.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Proova <span>AI</span> Blog</a>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle">Modo Escuro</button>
+        <a href="https://useproovaai.com.br" class="btn-cta">Conhecer o Proova AI</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Autoridade e pacientes todos os dias pelo Google</h1>
+      <p>Guias práticos sobre reputação online, Google Maps e posicionamento local para clínicas e consultórios.</p>
+    </section>
+
+    <section class="posts">
+      <article class="post-card">
+        <div class="post-meta">Guia Completo • 18 min de leitura</div>
+        <h2><a href="artigos/estrelas-google-maps-clinicas.html">Por que clínicas acima de 4,8 estrelas dominam o Google Maps (e o passo a passo para chegar lá)</a></h2>
+        <p>Entenda como o algoritmo do Google Maps decide quais consultórios aparecem no topo, como coletar avaliações todos os dias e como responder dentro das normas do CFM e CRO.</p>
+        <a href="artigos/estrelas-google-maps-clinicas.html" class="read-more">Ler artigo completo →</a>
+      </article>
+    </section>
+  </main>
+
+  <main class="container">
+    
+    <section class="posts">
+      <article class="post-card">
+        <div class="post-meta">Estudo & Autoridade Local • 15 min de leitura</div>
+        <h2><a href="artigos/autoridade-local-estudo-clinicas.html">Autoridade Local em Saúde: O Que Separa Uma Clínica Comum da Referência da Cidade</a></h2>
+        <p>Veja como pacientes locais comparam clínicas antes de agendar, como a reputação digital sustenta o valor dos seus serviços e o que separa consultórios comuns das referências da cidade.</p>
+        <a href="artigos/autoridade-local-estudo-clinicas.html" class="read-more">Ler artigo completo →</a>
+      </article>
+    </section>
+  </main>
+
+  <main class="container">
+    
+    <section class="posts">
+      <article class="post-card">
+        <div class="post-meta">Gestão & Experiência do Paciente • 16 min de leitura </div>
+        <h2><a href="artigos/pos-atendimento-recepcao-clinicas.html">Pos-atendimento e Recepção em Clínicas: Como Transformar Clientes Satisfeitos em Referências</a></h2>
+        <p>Descubra estratégias eficazes para melhorar o pos-atendimento e a recepção em clínicas, aumentando a fidelização e a reputação digital.</p>
+        <a href="artigos/pos-atendimento-recepcao-clinicas.html" class="read-more">Ler artigo completo →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Proova AI — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      var root = document.documentElement;
+      var savedTheme = "light";
+
+      try {
+        savedTheme = localStorage.getItem("proova_theme") || "light";
+      } catch (e) {
+        savedTheme = "light";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          if (btn) btn.textContent = "Modo Claro";
+        } else {
+          root.removeAttribute("data-theme");
+          if (btn) btn.textContent = "Modo Escuro";
+        }
+      }
+
+      applyTheme(savedTheme);
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var isDark = root.getAttribute("data-theme") === "dark";
+          var nextTheme = isDark ? "light" : "dark";
+          try {
+            localStorage.setItem("proova_theme", nextTheme);
+          } catch (e) {}
+          applyTheme(nextTheme);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

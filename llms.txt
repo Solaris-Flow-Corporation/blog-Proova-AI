@@ -1,0 +1,25 @@
+# Blog Proova AI
+
+> Guias práticos, estudos e estratégias de reputação digital, Google Maps (Google Meu Negócio), coleta de avaliações de pacientes e SEO local para clínicas médicas e odontológicas.
+
+## Sobre o Proova AI
+O Proova AI é uma plataforma focada em clínicas, consultórios e negócios locais que desejam dominar as buscas no Google Maps, transformar pacientes satisfeitos em avaliações 5 estrelas de forma contínua e responder comentários com inteligência artificial seguindo boas práticas éticas do setor.
+
+- Plataforma principal: https://useproovaai.com.br
+- Blog oficial: https://blog.useproovaai.com.br
+- Contato: contato@useprovaai.com.br
+
+## Artigos e Guias Principais
+
+- [Por que clínicas acima de 4,8 estrelas dominam o Google Maps (e o passo a passo para chegar lá)](https://blog.useproovaai.com.br/artigos/estrelas-google-maps-clinicas.html): Manual completo explicando como funciona o algoritmo local do Google (Relevância, Distância e Proeminência), a psicologia das notas acima de 4,8 estrelas na escolha de pacientes particulares, o impacto das avaliações no retorno de anúncios pagos, roteiros práticos para recepção e WhatsApp, modelos de resposta dentro das normas do CFM e CRO, erros comuns e um plano de ação de 30 dias.
+
+- [Autoridade Local em Saúde: O Que Separa Uma Clínica Comum da Referência da Cidade](https://blog.useproovaai.com.br/artigos/autoridade-local-estudo-clinicas.html): Estudo comparativo sobre como pacientes locais avaliam riscos antes de agendar consultas particulares, a relação entre reputação digital e poder de precificação sem depender de descontos, diferenças entre cidades menores e grandes centros e como construir prova social acumulativa.
+
+- [Recepção e Pós-Atendimento: Como Transformar Consultas Comuns em Avaliações 5 Estrelas e Retornos Constantes](https://blog.useproovaai.com.br/artigos/pos-atendimento-recepcao-clinicas.html): Guia operacional sobre o vácuo pós-consulta, a divisão entre atendimento humano na recepção e automação no WhatsApp, os 4 pontos de contato que definem a nota da clínica no Google, fluxos e scripts de acompanhamento e métricas semanais de conversão em avaliações.
+
+## Temas Centrais Cobertos
+- SEO local e ranqueamento no Google Maps (Local Pack) para clínicas
+- Gestão de reputação online e prova social na área da saúde
+- Coleta automatizada de avaliações reais via WhatsApp e QR Code
+- Respostas éticas a avaliações positivas e negativas (CFM e CRO)
+- Experiência do paciente, recepção e pós-atendimento
