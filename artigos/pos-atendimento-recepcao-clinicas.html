@@ -5,21 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recepção e Pós-Atendimento: Como Transformar Pacientes em Avaliações e Retornos | Blog Proova AI</title>
   <meta name="description" content="Aprenda a estruturar a recepção e o pós-consulta da sua clínica para multiplicar avaliações 5 estrelas no Google, reduzir faltas e aumentar o retorno de pacientes particulares.">
+  <meta name="theme-color" content="#fff0e0">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
 </head>
 <body>
 
-  <header>
-    <div class="container">
-      <a href="../index.html" class="logo">Proova <span>AI</span> Blog</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Proova AI Blog — página inicial">
+        <img class="logo-img logo-claro" src="../assets/logo-claro.png" alt="Proova AI" width="720" height="365">
+        <img class="logo-img logo-escuro" src="../assets/logo-escuro.png" alt="Proova AI" width="720" height="365">
+        <span class="logo-blog">Blog</span>
+      </a>
       <div class="header-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle">Modo Escuro</button>
-        <a href="https://useproovaai.com.br" class="btn-cta">Conhecer o Proova AI</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="https://useproovaai.com.br" class="btn-cta"><span class="hide-sm">Conhecer o</span>Proova AI</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container narrow">
+    <a href="../index.html" class="back-link">← Todos os artigos</a>
     <article>
       <div class="post-meta">Gestão &amp; Experiência do Paciente • 16 min de leitura • Atualizado em 2026</div>
       <h1>Recepção e Pós-Atendimento: Como Transformar Consultas Comuns em Avaliações 5 Estrelas e Retornos Constantes</h1>
@@ -150,48 +167,17 @@
     </article>
   </main>
 
-  <footer>
-    <div class="container">
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html" class="logo" aria-label="Proova AI Blog — página inicial">
+        <img class="logo-img logo-claro" src="../assets/logo-claro.png" alt="Proova AI" width="720" height="365">
+        <img class="logo-img logo-escuro" src="../assets/logo-escuro.png" alt="Proova AI" width="720" height="365">
+      </a>
       <p>© 2026 Proova AI — Todos os direitos reservados.</p>
+      <a href="https://useproovaai.com.br">useproovaai.com.br</a>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var btn = document.getElementById("theme-toggle");
-      var root = document.documentElement;
-      var savedTheme = "light";
-
-      try {
-        savedTheme = localStorage.getItem("proova_theme") || "light";
-      } catch (e) {
-        savedTheme = "light";
-      }
-
-      function applyTheme(theme) {
-        if (theme === "dark") {
-          root.setAttribute("data-theme", "dark");
-          if (btn) btn.textContent = "Modo Claro";
-        } else {
-          root.removeAttribute("data-theme");
-          if (btn) btn.textContent = "Modo Escuro";
-        }
-      }
-
-      applyTheme(savedTheme);
-
-      if (btn) {
-        btn.addEventListener("click", function () {
-          var isDark = root.getAttribute("data-theme") === "dark";
-          var nextTheme = isDark ? "light" : "dark";
-          try {
-            localStorage.setItem("proova_theme", nextTheme);
-          } catch (e) {}
-          applyTheme(nextTheme);
-        });
-      }
-    })();
-  </script>
 
 </body>
 </html>
