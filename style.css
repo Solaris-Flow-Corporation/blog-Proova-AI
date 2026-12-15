@@ -249,6 +249,34 @@ th { background-color: hsl(var(--primary) / 0.14); color: hsl(var(--primary-text
 .narrow article .cta-box p { margin-bottom: 18px; font-size: 1rem; color: hsl(var(--muted-foreground)); }
 .narrow article .btn-cta { color: hsl(var(--primary-foreground)); text-decoration: none; }
 
+/* ---------- Newsletter (injetada por assets/blog-db.js) ---------- */
+.newsletter {
+  position: relative; overflow: hidden; margin: 48px 0 0; padding: 30px;
+  background-color: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow);
+}
+.newsletter::before { content: ""; position: absolute; bottom: -100px; left: -80px; width: 260px; height: 260px; border-radius: 50%; background: hsl(var(--primary) / 0.18); filter: blur(80px); pointer-events: none; }
+.newsletter > * { position: relative; }
+.newsletter h2 { font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 6px; }
+.newsletter > p { color: hsl(var(--muted-foreground)); margin: 0 0 18px; }
+.newsletter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter input[type="email"] {
+  flex: 1 1 240px; min-width: 0; padding: 11px 14px; font: inherit; font-size: 0.95rem;
+  color: hsl(var(--foreground)); background-color: hsl(var(--background)); border: 1px solid hsl(var(--border)); border-radius: 10px;
+}
+.newsletter input[type="email"]::placeholder { color: hsl(var(--muted-foreground)); }
+.newsletter input[type="email"]:focus { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; border-color: hsl(var(--primary)); }
+.newsletter button.btn-cta { border: 0; cursor: pointer; font-family: inherit; }
+.newsletter button.btn-cta:disabled { opacity: 0.6; cursor: progress; }
+.nl-consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.45; color: hsl(var(--muted-foreground)); cursor: pointer; }
+.nl-consent input { margin-top: 3px; accent-color: hsl(var(--primary)); flex: none; }
+.nl-status { min-height: 1.4em; margin: 10px 0 0 !important; font-size: 0.9rem; font-weight: 600; }
+.nl-status[data-kind="ok"] { color: hsl(var(--primary-text)); }
+.nl-status[data-kind="erro"] { color: hsl(0 72% 40%); }
+[data-theme="dark"] .nl-status[data-kind="erro"] { color: hsl(0 85% 68%); }
+.nl-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 560px) { .newsletter { padding: 24px 20px; } }
+
 /* ---------- Rodapé ---------- */
 .site-footer { margin-top: 64px; border-top: 1px solid hsl(var(--border)); background-color: hsl(var(--background) / 0.7); padding: 28px 0; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; color: hsl(var(--muted-foreground)); font-size: 0.9rem; }

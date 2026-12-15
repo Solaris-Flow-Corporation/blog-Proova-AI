@@ -1,0 +1,21 @@
+# Blog Proova AI
+
+> Guias práticos, estudos e estratégias de reputação digital, Google Maps (Google Meu Negócio), coleta de avaliações de pacientes e SEO local para clínicas médicas e odontológicas.
+
+## Sobre o Proova AI
+O Proova AI é uma plataforma focada em clínicas, consultórios e negócios locais que desejam dominar as buscas no Google Maps, transformar pacientes satisfeitos em avaliações 5 estrelas de forma contínua e responder comentários com inteligência artificial seguindo boas práticas éticas do setor.
+
+- Plataforma principal: https://useproovaai.com.br
+- Blog oficial: https://blog.useproovaai.com.br
+- Contato: contato@useprovaai.com.br
+
+## Artigos e Guias Principais
+
+{{ARTIGOS}}
+
+## Temas Centrais Cobertos
+- SEO local e ranqueamento no Google Maps (Local Pack) para clínicas
+- Gestão de reputação online e prova social na área da saúde
+- Coleta automatizada de avaliações reais via WhatsApp e QR Code
+- Respostas éticas a avaliações positivas e negativas (CFM e CRO)
+- Experiência do paciente, recepção e pós-atendimento

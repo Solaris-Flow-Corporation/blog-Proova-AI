@@ -1,0 +1,15 @@
+{
+  "name": "blog-proova-ai",
+  "private": true,
+  "type": "module",
+  "description": "Blog Proova AI: páginas estáticas geradas a partir do Firestore",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:teste": "node build/build.mjs --fixture build/fixtures/posts.fixture.json --out .teste-saida"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "marked": "^12.0.2",
+    "sanitize-html": "^2.13.0"
+  }
+}
