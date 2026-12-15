@@ -18,15 +18,14 @@ export function headBlock(p) {
   <script src="${p}theme.js"></script>`;
 }
 
-const logos = (p) => `        <img class="logo-img logo-claro" src="${p}assets/logo-claro.png" alt="Proova AI" width="720" height="365">
-        <img class="logo-img logo-escuro" src="${p}assets/logo-escuro.png" alt="Proova AI" width="720" height="365">`;
+const logos = (p) => `        <img class="logo-img logo-claro" src="${p}assets/logo-claro.png" alt="Proova AI Blog" width="900" height="438">
+        <img class="logo-img logo-escuro" src="${p}assets/logo-escuro.png" alt="Proova AI Blog" width="900" height="438">`;
 
 export function headerBlock(p) {
   return `  <header class="site-header">
     <div class="container header-inner">
       <a href="${p}index.html" class="logo" aria-label="Proova AI Blog — página inicial">
 ${logos(p)}
-        <span class="logo-blog">Blog</span>
       </a>
       <div class="header-actions">
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
