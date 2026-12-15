@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 /**
- * Gerador do blog: lê os artigos PUBLICADOS no Firestore (coleção `posts`) e escreve
- * páginas HTML estáticas (bom para SEO e para qualquer hospedagem), além de index.html,
- * sitemap.xml e llms.txt.
+ * Gerador do blog: monta o site pronto em `public/` (é a pasta que a Vercel publica).
+ *  - copia os arquivos estáticos (style.css, theme.js, assets/, robots.txt e os artigos originais);
+ *  - lê os artigos PUBLICADOS no Firestore (coleção `posts`) e gera uma página HTML para cada um
+ *    (bom para SEO), além de index.html, sitemap.xml e llms.txt.
  *
  * Uso:
- *   node build/build.mjs                         # lê do Firestore (REST, regras públicas de leitura)
+ *   node build/build.mjs                         # lê do Firestore (REST, regras públicas de leitura) -> public/
  *   node build/build.mjs --fixture arq.json      # lê de um arquivo (teste offline)
  *   node build/build.mjs --out pasta             # escreve em outra pasta (teste)
  *
- * Segurança: se a leitura do Firestore falhar, NADA é alterado (nunca apaga páginas por erro de rede).
+ * Segurança: se a leitura do Firestore falhar, o build FALHA e nada é gerado. Na Vercel isso mantém o
+ * último deploy no ar (um erro de rede nunca publica um site sem os artigos do banco).
  */
-import { readFile, writeFile, mkdir, rm, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, cp } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
@@ -22,13 +24,12 @@ import { SITE_URL, esc, headBlock, headerBlock, footerBlock, scriptBlock } from 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : null; };
-const OUT = arg("--out") ? path.resolve(arg("--out")) : ROOT;
+const OUT = arg("--out") ? path.resolve(arg("--out")) : path.join(ROOT, "public");
 const FIXTURE = arg("--fixture");
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_SLUG = 90;
 
-const exists = (p) => access(p).then(() => true, () => false);
 const warn = (m) => console.warn(`⚠️  ${m}`);
 
 /* ------------------------------ Firestore (REST) ------------------------------ */
@@ -277,27 +278,23 @@ async function main() {
   const posts = raw.map((e) => normalize(e, legacySlugs)).filter(Boolean)
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 
-  // 2) Escreve as páginas dos artigos publicados.
-  const outDir = path.join(OUT, "artigos");
-  await mkdir(outDir, { recursive: true });
-  const manifestPath = path.join(outDir, ".gerados.json");
-  const previous = (await exists(manifestPath)) ? JSON.parse(await readFile(manifestPath, "utf8")).posts || [] : [];
+  // 2) Monta a pasta de saída do zero: nunca sobram páginas de artigos despublicados.
+  if (OUT === ROOT || ROOT.startsWith(OUT + path.sep)) throw new Error(`Pasta de saída inválida: ${OUT}`);
+  await rm(OUT, { recursive: true, force: true });
+  await mkdir(path.join(OUT, "artigos"), { recursive: true });
+  for (const item of ["style.css", "theme.js", "robots.txt", "assets"]) {
+    await cp(path.join(ROOT, item), path.join(OUT, item), { recursive: true });
+  }
+  await cp(path.join(ROOT, "artigos"), path.join(OUT, "artigos"), { recursive: true, filter: (src) => !src.endsWith(".json") });
 
+  // 3) Gera a página de cada artigo publicado.
+  const outDir = path.join(OUT, "artigos");
   const generated = [];
   for (const post of posts) {
-    const file = path.join(outDir, `${post.slug}.html`);
-    if ((await exists(file)) && !previous.includes(post.slug)) { warn(`"${post.slug}.html" já existe e não foi gerado pelo blog; ignorado`); continue; }
     post._r = renderMarkdown(post.markdown);
-    await writeFile(file, renderArticle(post), "utf8");
+    await writeFile(path.join(outDir, `${post.slug}.html`), renderArticle(post), "utf8");
     generated.push(post);
   }
-
-  // 3) Remove páginas de artigos despublicados/excluídos (só as que o gerador criou antes).
-  const keep = new Set(generated.map((p) => p.slug));
-  for (const slug of previous) {
-    if (!keep.has(slug) && SLUG_RE.test(slug)) { await rm(path.join(outDir, `${slug}.html`), { force: true }); console.log(`🗑️  removido: ${slug}.html`); }
-  }
-  await writeFile(manifestPath, JSON.stringify({ posts: generated.map((p) => p.slug).sort() }, null, 2) + "\n", "utf8");
 
   // 4) Index, sitemap e llms.txt
   const dyn = generated.map((p) => ({

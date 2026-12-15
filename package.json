@@ -5,9 +5,12 @@
   "description": "Blog Proova AI: páginas estáticas geradas a partir do Firestore",
   "scripts": {
     "build": "node build/build.mjs",
-    "build:teste": "node build/build.mjs --fixture build/fixtures/posts.fixture.json --out .teste-saida"
+    "build:teste": "node build/build.mjs --fixture build/fixtures/posts.fixture.json --out .teste-saida",
+    "build:local": "node build/build.mjs --fixture build/fixtures/vazio.fixture.json"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "marked": "^12.0.2",
     "sanitize-html": "^2.13.0"
