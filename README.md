@@ -8,22 +8,21 @@ por `build/build.mjs` (rápido e bom para SEO, funciona em qualquer hospedagem).
 
 ```
 Painel (editor + template) ──grava──▶ Firestore posts/{slug}
-        │                                   │
-        └─ dispara repository_dispatch ─▶ GitHub Action "Publicar blog"
-                                            │ node build/build.mjs  (lê só os publicados)
-                                            ▼
-                      commit em main: artigos/*.html, index.html, sitemap.xml, llms.txt
-                                            ▼
-                               a hospedagem publica o commit
+        │
+        └─ chama o Deploy Hook da Vercel ─▶ Vercel roda `npm run build`
+                                              │ node build/build.mjs: lê só os publicados do Firestore
+                                              ▼
+                              monta `public/` (páginas, index, sitemap, llms.txt) e publica
 ```
 
-A Action também roda a cada 6 horas e manualmente (aba Actions → "Publicar blog" → Run workflow).
+A Vercel roda o gerador **a cada deploy** (também quando há push no GitHub). O site é sempre estático.
+Se o Firestore não responder, o build falha e o último deploy continua no ar.
 
-## Arquivos gerados (não edite à mão)
+## O que é gerado (não existe no repositório)
 
-`index.html`, `sitemap.xml`, `llms.txt`, `artigos/.gerados.json` e as páginas listadas nele.
-Os 3 artigos originais continuam escritos à mão; seus metadados ficam em `conteudo/legados.json`
-e o texto fixo do `llms.txt` em `conteudo/llms.base.txt`.
+`public/` é gerado e fica no `.gitignore`: `index.html`, `sitemap.xml`, `llms.txt` e as páginas dos artigos
+do banco. Os 3 artigos originais continuam escritos à mão em `artigos/`; seus metadados ficam em
+`conteudo/legados.json` e o texto fixo do `llms.txt` em `conteudo/llms.base.txt`.
 
 ## Esquema da coleção `posts` (ID do documento = slug)
 
@@ -51,22 +50,21 @@ geração remove a página.
 
 ## Configuração (uma vez)
 
-0. **Workflow**: mova `docs/publicar-blog.workflow.yml` para `.github/workflows/publicar-blog.yml`
-   (pela interface do GitHub ou com um token com escopo `workflow`). Sem isso as páginas não são geradas sozinhas.
-1. **Regras**: `firebase deploy --only firestore:rules` (o `.firebaserc` já aponta só para o projeto do blog).
-   Nunca publique estas regras em outro projeto.
-2. **Secret/permissões**: nada extra para a Action (usa o `GITHUB_TOKEN`). Em *Settings → Actions → General →
-   Workflow permissions*, deixe **Read and write**.
-3. **Painel → blog**: o painel precisa de um token do GitHub com permissão de *Contents: write* neste
-   repositório para chamar `POST /repos/Solaris-Flow-Corporation/blog-Proova-AI/dispatches`
-   com `{"event_type":"blog-publish"}`.
+1. **Vercel**: nada a configurar no painel; o `vercel.json` define build (`npm run build`) e saída (`public`).
+2. **Regras do Firestore**: `firebase deploy --only firestore:rules` (o `.firebaserc` aponta só para o projeto
+   do blog). Sem as regras publicadas o build não consegue ler os artigos. Nunca publique estas regras em outro projeto.
+3. **Painel → blog**: na Vercel, *Settings → Git → Deploy Hooks*, crie um hook para a branch `main`. O painel
+   publica um artigo gravando no Firestore e depois fazendo `POST` nessa URL (guarde-a em variável de ambiente,
+   é um segredo: quem a conhece dispara deploys).
 
 ## Desenvolvimento local
 
 ```bash
 npm install
 npm run build:teste        # gera em .teste-saida/ usando build/fixtures/posts.fixture.json (sem rede)
-node build/build.mjs       # lê o Firestore de verdade e escreve na raiz
+npm run build:local        # gera em public/ só com os artigos originais (sem rede)
+npm run build              # lê o Firestore de verdade e gera em public/
+python3 -m http.server -d public 8000   # visualizar
 ```
 
-Se a leitura do banco falhar, o gerador **não altera nenhum arquivo**.
+Se a leitura do banco falhar, o build **falha** (e na Vercel o deploy anterior continua no ar).
