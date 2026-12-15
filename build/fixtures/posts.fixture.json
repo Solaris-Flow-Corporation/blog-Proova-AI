@@ -1,0 +1,149 @@
+[
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/como-pedir-avaliacoes-no-google",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Como pedir avaliações no Google sem parecer insistente"
+    },
+    "description": {
+     "stringValue": "Passo a passo simples para pedir avaliações."
+    },
+    "template": {
+     "stringValue": "guia"
+    },
+    "category": {
+     "stringValue": "Guia Completo"
+    },
+    "contentMarkdown": {
+     "stringValue": "Intro do artigo **de teste** com [um link](https://useproovaai.com.br) e texto normal.\n\n## Por que avaliações importam\n\nParágrafo um com *ênfase*. Segundo trecho para dar corpo ao texto e simular leitura de um artigo real.\n\n> Clínicas com mais de 4,8 estrelas recebem mais pedidos de agendamento.\n\n## Como pedir avaliações\n\n1. Peça no momento certo\n2. Envie o link direto\n3. Agradeça sempre\n\n| Etapa | Prazo |\n|---|---|\n| Convite | Mesmo dia |\n| Lembrete | 3 dias |\n\n## Erros comuns\n\nTexto final com <script>alert('xss')</script> embutido e uma imagem ![x](http://inseguro.com/a.png) e [link ruim](javascript:alert(1)).\n\n## Erros comuns\n\nTítulo repetido para testar ids únicos."
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-12T15:30:00Z"
+    },
+    "updatedAt": {
+     "timestampValue": "2026-12-13T10:00:00Z"
+    }
+   },
+   "createTime": "2026-12-10T12:00:00Z",
+   "updateTime": "2026-12-10T12:00:00Z"
+  },
+  "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/dica-rapida-qr-code",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Dica rápida: QR Code na recepção"
+    },
+    "template": {
+     "stringValue": "rapido"
+    },
+    "contentMarkdown": {
+     "stringValue": "Dica curta sem sumário. Basta lembrar de pedir a avaliação logo após a consulta."
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-13T09:00:00Z"
+    }
+   },
+   "createTime": "2026-12-10T12:00:00Z",
+   "updateTime": "2026-12-10T12:00:00Z"
+  },
+  "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/rascunho-nao-publicar",
+   "fields": {
+    "status": {
+     "stringValue": "draft"
+    },
+    "title": {
+     "stringValue": "Rascunho"
+    },
+    "contentMarkdown": {
+     "stringValue": "x"
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-13T09:00:00Z"
+    }
+   },
+   "createTime": "2026-12-10T12:00:00Z",
+   "updateTime": "2026-12-10T12:00:00Z"
+  },
+  "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/estrelas-google-maps-clinicas",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Conflito com legado"
+    },
+    "contentMarkdown": {
+     "stringValue": "x"
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-13T09:00:00Z"
+    }
+   },
+   "createTime": "2026-12-10T12:00:00Z",
+   "updateTime": "2026-12-10T12:00:00Z"
+  },
+  "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/..%2F..%2Fevil",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Slug malicioso"
+    },
+    "contentMarkdown": {
+     "stringValue": "x"
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-13T09:00:00Z"
+    }
+   },
+   "createTime": "2026-12-10T12:00:00Z",
+   "updateTime": "2026-12-10T12:00:00Z"
+  },
+  "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/sem-conteudo",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Sem conteúdo"
+    },
+    "contentMarkdown": {
+     "stringValue": ""
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-13T09:00:00Z"
+    }
+   },
+   "createTime": "2026-12-10T12:00:00Z",
+   "updateTime": "2026-12-10T12:00:00Z"
+  },
+  "readTime": "2026-12-14T00:00:00Z"
+ }
+]

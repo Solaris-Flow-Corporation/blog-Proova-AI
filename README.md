@@ -1,0 +1,70 @@
+# Blog Proova AI
+
+Blog estático (HTML + CSS) alimentado pelo **Firestore** do projeto `studio-8475530700-29045`.
+Os artigos são escritos no painel, gravados no banco e transformados em **páginas HTML estáticas**
+por `build/build.mjs` (rápido e bom para SEO, funciona em qualquer hospedagem).
+
+## Fluxo de publicação
+
+```
+Painel (editor + template) ──grava──▶ Firestore posts/{slug}
+        │
+        └─ chama o Deploy Hook da Vercel ─▶ Vercel roda `npm run build`
+                                              │ node build/build.mjs: lê só os publicados do Firestore
+                                              ▼
+                              monta `public/` (páginas, index, sitemap, llms.txt) e publica
+```
+
+A Vercel roda o gerador **a cada deploy** (também quando há push no GitHub). O site é sempre estático.
+Se o Firestore não responder, o build falha e o último deploy continua no ar.
+
+## O que é gerado (não existe no repositório)
+
+`public/` é gerado e fica no `.gitignore`: `index.html`, `sitemap.xml`, `llms.txt` e as páginas dos artigos
+do banco. Os 3 artigos originais continuam escritos à mão em `artigos/`; seus metadados ficam em
+`conteudo/legados.json` e o texto fixo do `llms.txt` em `conteudo/llms.base.txt`.
+
+## Esquema da coleção `posts` (ID do documento = slug)
+
+| Campo | Tipo | Obrigatório | Observação |
+|---|---|---|---|
+| `status` | string | sim | `"published"` publica; qualquer outro valor (ex.: `"draft"`) não sai do banco |
+| `title` | string | sim | |
+| `contentMarkdown` | string | sim | Markdown (títulos `##`, listas, tabelas, `>` vira destaque). HTML é filtrado |
+| `description` | string | não | meta description e texto do card |
+| `template` | string | não | `guia` (padrão), `estudo`, `gestao`, `rapido` — ver `build/templates.mjs` |
+| `category` | string | não | substitui o rótulo do template no selo |
+| `publishedAt` | timestamp | recomendado | define a ordem e a data exibida |
+| `updatedAt` | timestamp | recomendado | `lastmod` do sitemap |
+| `readingTime` | número | não | minutos; se faltar, é calculado |
+
+**Slug**: só `a-z`, `0-9` e hífen (até 90 caracteres). Slugs inválidos ou iguais aos dos artigos
+originais são ignorados com aviso. Para despublicar, mude `status` ou apague o documento: a próxima
+geração remove a página.
+
+## Outras coleções
+
+- `leads/{sha256(email)}`: newsletter. O público só cria; só o painel/servidor lê.
+  Campos: `email`, `consent` (true), `source` (`blog-home` | `blog-artigo`), `postSlug?`, `createdAt`.
+- `views/{slug}`: contador de leituras (`count`, `updatedAt`).
+
+## Configuração (uma vez)
+
+1. **Vercel**: nada a configurar no painel; o `vercel.json` define build (`npm run build`) e saída (`public`).
+2. **Regras do Firestore**: `firebase deploy --only firestore:rules` (o `.firebaserc` aponta só para o projeto
+   do blog). Sem as regras publicadas o build não consegue ler os artigos. Nunca publique estas regras em outro projeto.
+3. **Painel → blog**: na Vercel, *Settings → Git → Deploy Hooks*, crie um hook para a branch `main`. O painel
+   publica um artigo gravando no Firestore e depois fazendo `POST` nessa URL (guarde-a em variável de ambiente,
+   é um segredo: quem a conhece dispara deploys).
+
+## Desenvolvimento local
+
+```bash
+npm install
+npm run build:teste        # gera em .teste-saida/ usando build/fixtures/posts.fixture.json (sem rede)
+npm run build:local        # gera em public/ só com os artigos originais (sem rede)
+npm run build              # lê o Firestore de verdade e gera em public/
+python3 -m http.server -d public 8000   # visualizar
+```
+
+Se a leitura do banco falhar, o build **falha** (e na Vercel o deploy anterior continua no ar).

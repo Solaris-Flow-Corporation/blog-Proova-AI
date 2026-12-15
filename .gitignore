@@ -1,0 +1,5 @@
+node_modules/
+public/
+.teste-saida/
+.DS_Store
+.vercel

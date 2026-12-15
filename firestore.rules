@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Regras do banco do BLOG (projeto studio-8475530700-29045).
+// NÃO publique estas regras em outro projeto: elas substituiriam as regras de lá.
+//
+// Escrita de artigos: só pelo servidor (Admin SDK, a partir do painel). O Admin SDK ignora estas regras,
+// então aqui o público nunca escreve em `posts`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Artigos: o público só lê o que está publicado (rascunhos nunca saem do banco).
+    // O gerador de páginas e o navegador precisam filtrar por status == "published".
+    match /posts/{postId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if false;
+    }
+
+    // Leads (newsletter): o público só CRIA, nunca lê, altera nem apaga.
+    // O ID do documento é um hash do e-mail, então um mesmo e-mail não cria dois leads
+    // (a segunda tentativa vira "update" e é negada).
+    match /leads/{leadId} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'consent', 'source', 'postSlug', 'createdAt'])
+        && request.resource.data.keys().hasAll(['email', 'consent', 'source', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.consent == true
+        && request.resource.data.source in ['blog-home', 'blog-artigo']
+        && (!('postSlug' in request.resource.data)
+            || (request.resource.data.postSlug is string && request.resource.data.postSlug.size() <= 90))
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
+    // Contador de leituras por artigo (ID = slug). Qualquer pessoa pode ler e somar +1.
+    // Limitação conhecida: sem login não dá para impedir alguém de inflar o contador; é só um número de vitrine.
+    match /views/{slug} {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create: if slug.matches('^[a-z0-9-]{1,90}$')
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Todo o resto: fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
