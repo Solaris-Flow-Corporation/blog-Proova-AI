@@ -32,7 +32,9 @@ do banco. Os 3 artigos originais continuam escritos à mão em `artigos/`; seus 
 | `title` | string | sim | |
 | `contentMarkdown` | string | sim | Markdown (títulos `##`, listas, tabelas, `>` vira destaque). HTML é filtrado |
 | `description` | string | não | meta description e texto do card |
-| `template` | string | não | `guia` (padrão), `estudo`, `gestao`, `rapido` — ver `build/templates.mjs` |
+| `template` | string | não | `guia` (padrão), `estudo`, `gestao`, `hospitalidade`, `rapido` — ver `build/templates.mjs` (define o rótulo do selo e se há sumário) |
+| `focusKeyword` | string | não | palavra-chave **principal** (até 80 caracteres). Vai em `<meta name="keywords">`, `article:tag`, no JSON-LD e como primeiro "assunto" (destacado) no fim do artigo |
+| `secondaryKeywords` | lista de strings | não | palavras-chave **secundárias** (até 8, 60 caracteres cada). Duplicadas (sem diferenciar maiúsculas), vazias e valores que não são texto são descartados |
 | `category` | string | não | substitui o rótulo do template no selo |
 | `publishedAt` | timestamp | recomendado | define a ordem e a data exibida |
 | `updatedAt` | timestamp | recomendado | `lastmod` do sitemap |
@@ -68,3 +70,7 @@ python3 -m http.server -d public 8000   # visualizar
 ```
 
 Se a leitura do banco falhar, o build **falha** (e na Vercel o deploy anterior continua no ar).
+
+## Chamada final (CTA)
+As páginas geradas **não têm** caixa de chamada final: a conversão fica no botão do cabeçalho e no formulário da newsletter.
+Os 3 artigos originais, escritos à mão em `artigos/`, mantêm a caixa deles (`cta-box`).

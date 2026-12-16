@@ -145,5 +145,152 @@
    "updateTime": "2026-12-10T12:00:00Z"
   },
   "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/teste-hospitalidade",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Teste do template de hotelaria"
+    },
+    "template": {
+     "stringValue": "hospitalidade"
+    },
+    "contentMarkdown": {
+     "stringValue": "## Primeira seção\n\nTexto.\n\n## Segunda seção\n\nTexto.\n\n## Terceira seção\n\nTexto."
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-14T12:00:00Z"
+    }
+   },
+   "createTime": "2026-12-14T12:00:00Z",
+   "updateTime": "2026-12-14T12:00:00Z"
+  }
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/teste-palavras-chave",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Artigo com palavras-chave"
+    },
+    "template": {
+     "stringValue": "guia"
+    },
+    "contentMarkdown": {
+     "stringValue": "## Primeira seção\n\nTexto.\n\n## Segunda seção\n\nTexto.\n\n## Terceira seção\n\nTexto."
+    },
+    "focusKeyword": {
+     "stringValue": "avaliações no Google"
+    },
+    "secondaryKeywords": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "Google Maps"
+       },
+       {
+        "stringValue": "google maps"
+       },
+       {
+        "stringValue": "  QR   Code  "
+       },
+       {
+        "stringValue": ""
+       },
+       {
+        "integerValue": "42"
+       },
+       {
+        "stringValue": "pedir avaliações"
+       }
+      ]
+     }
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-15T12:00:00Z"
+    }
+   },
+   "createTime": "2026-12-14T12:00:00Z",
+   "updateTime": "2026-12-14T12:00:00Z"
+  }
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/teste-palavras-hostis",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Palavras-chave hostis"
+    },
+    "template": {
+     "stringValue": "guia"
+    },
+    "contentMarkdown": {
+     "stringValue": "## Primeira seção\n\nTexto.\n\n## Segunda seção\n\nTexto.\n\n## Terceira seção\n\nTexto."
+    },
+    "focusKeyword": {
+     "stringValue": "<script>alert(1)</script> \"aspas\" & cia"
+    },
+    "secondaryKeywords": {
+     "arrayValue": {
+      "values": [
+       {
+        "stringValue": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       },
+       {
+        "stringValue": "termo 0"
+       },
+       {
+        "stringValue": "termo 1"
+       },
+       {
+        "stringValue": "termo 2"
+       },
+       {
+        "stringValue": "termo 3"
+       },
+       {
+        "stringValue": "termo 4"
+       },
+       {
+        "stringValue": "termo 5"
+       },
+       {
+        "stringValue": "termo 6"
+       },
+       {
+        "stringValue": "termo 7"
+       },
+       {
+        "stringValue": "termo 8"
+       },
+       {
+        "stringValue": "termo 9"
+       },
+       {
+        "stringValue": "termo 10"
+       },
+       {
+        "stringValue": "termo 11"
+       }
+      ]
+     }
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-13T12:00:00Z"
+    }
+   },
+   "createTime": "2026-12-14T12:00:00Z",
+   "updateTime": "2026-12-14T12:00:00Z"
+  }
  }
 ]
