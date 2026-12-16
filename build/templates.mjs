@@ -28,6 +28,15 @@ export const TEMPLATES = {
       button: "Conhecer o Proova AI",
     },
   },
+  hospitalidade: {
+    label: "Hotéis & Restaurantes",
+    toc: true,
+    cta: {
+      title: "Organize as avaliações do seu restaurante ou hotel no Google",
+      text: "Com o <strong>Proova AI</strong>, você estrutura a coleta de avaliações reais por link e QR Code e organiza as respostas com inteligência artificial, mantendo um fluxo constante de avaliações sem sobrecarregar a equipe.",
+      button: "Conhecer o Proova AI",
+    },
+  },
   rapido: {
     label: "Dica Rápida",
     toc: false,

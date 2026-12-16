@@ -145,5 +145,29 @@
    "updateTime": "2026-12-10T12:00:00Z"
   },
   "readTime": "2026-12-14T00:00:00Z"
+ },
+ {
+  "document": {
+   "name": "projects/studio-8475530700-29045/databases/(default)/documents/posts/teste-hospitalidade",
+   "fields": {
+    "status": {
+     "stringValue": "published"
+    },
+    "title": {
+     "stringValue": "Teste do template de hotelaria"
+    },
+    "template": {
+     "stringValue": "hospitalidade"
+    },
+    "contentMarkdown": {
+     "stringValue": "## Primeira seção\n\nTexto.\n\n## Segunda seção\n\nTexto.\n\n## Terceira seção\n\nTexto."
+    },
+    "publishedAt": {
+     "timestampValue": "2026-12-14T12:00:00Z"
+    }
+   },
+   "createTime": "2026-12-14T12:00:00Z",
+   "updateTime": "2026-12-14T12:00:00Z"
+  }
  }
 ]
