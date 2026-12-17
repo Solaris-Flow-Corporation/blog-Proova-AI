@@ -64,6 +64,27 @@ async function fetchRawPosts() {
   return json;
 }
 
+/* ------------------------- Palavras-chave do artigo ------------------------- */
+export const KW = { mainMax: 80, secondaryMax: 60, count: 8 };
+
+const foldKeyword = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Limpa as palavras-chave vindas do banco: tipos, espaços, tamanho, duplicadas (sem diferenciar acentos nem maiúsculas). */
+export function cleanKeywords(f) {
+  const clean = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max).trim() : "");
+  const focus = clean(f.focusKeyword, KW.mainMax);
+  const seen = new Set(focus ? [foldKeyword(focus)] : []);
+  const secondary = [];
+  for (const raw of Array.isArray(f.secondaryKeywords) ? f.secondaryKeywords : []) {
+    const k = clean(raw, KW.secondaryMax);
+    if (!k || seen.has(foldKeyword(k))) continue;
+    seen.add(foldKeyword(k));
+    secondary.push(k);
+    if (secondary.length >= KW.count) break;
+  }
+  return { focus, secondary };
+}
+
 function normalize(entry, legacySlugs) {
   const d = entry?.document;
   if (!d) return null; // resposta vazia do runQuery
@@ -81,6 +102,7 @@ function normalize(entry, legacySlugs) {
     title: f.title.trim(),
     description: String(f.description || "").trim(),
     category: String(f.category || "").trim(),
+    keywords: cleanKeywords(f),
     template: f.template,
     markdown: f.contentMarkdown,
     publishedAt: published,
@@ -149,6 +171,14 @@ ${toc.map((x, i) => `          <li><a href="#${x.id}">${i + 1}. ${esc(x.text)}</
       </nav>
 
 ` : "";
+  const { focus, secondary } = post.keywords;
+  const allKeywords = [focus, ...secondary].filter(Boolean);
+  const keywordMeta = allKeywords.length
+    ? `  <meta name="keywords" content="${esc(allKeywords.join(", "))}">\n${allKeywords.map((k) => `  <meta property="article:tag" content="${esc(k)}">`).join("\n")}\n`
+    : "";
+  const topicsHtml = allKeywords.length
+    ? `\n      <ul class="topics" aria-label="Assuntos deste artigo">\n${allKeywords.map((k, i) => `        <li${i === 0 && focus ? ' class="topic-main"' : ""}>${esc(k)}</li>`).join("\n")}\n      </ul>\n`
+    : "";
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -157,6 +187,7 @@ ${toc.map((x, i) => `          <li><a href="#${x.id}">${i + 1}. ${esc(x.text)}</
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: "pt-BR",
+    ...(allKeywords.length ? { keywords: allKeywords.join(", ") } : {}),
     mainEntityOfPage: url,
     author: { "@type": "Organization", name: "Proova AI" },
     publisher: { "@type": "Organization", name: "Proova AI", url: "https://useproovaai.com.br" },
@@ -175,7 +206,7 @@ ${toc.map((x, i) => `          <li><a href="#${x.id}">${i + 1}. ${esc(x.text)}</
   <meta property="og:url" content="${url}">
   <meta property="og:locale" content="pt_BR">
   <meta property="article:published_time" content="${esc(post.publishedAt)}">
-  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+${keywordMeta}  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 ${headBlock("../")}
 </head>
 <body>
@@ -189,13 +220,7 @@ ${headerBlock("../")}
       <h1>${esc(post.title)}</h1>
 
 ${tocHtml}${html}
-
-      <div class="cta-box">
-        <h3>${esc(t.cta.title)}</h3>
-        <p>${t.cta.text}</p>
-        <a href="https://useproovaai.com.br" class="btn-cta">${esc(t.cta.button)}</a>
-      </div>
-    </article>
+${topicsHtml}    </article>
   </main>
 
 ${footerBlock("../")}

@@ -243,6 +243,11 @@ th { background-color: hsl(var(--primary) / 0.14); color: hsl(var(--primary-text
 .narrow article .cta-box p { margin-bottom: 18px; font-size: 1rem; color: hsl(var(--muted-foreground)); }
 .narrow article .btn-cta { color: hsl(var(--primary-foreground)); text-decoration: none; }
 
+/* ---------- Assuntos do artigo (palavra-chave principal e secundárias) ---------- */
+.narrow article .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 0; padding: 0; list-style: none; }
+.narrow article .topics li { margin: 0; padding: 5px 12px; border: 1px solid hsl(var(--border)); border-radius: 999px; background-color: hsl(var(--card)); color: hsl(var(--muted-foreground)); font-size: 0.8rem; font-weight: 700; line-height: 1.4; }
+.narrow article .topics li.topic-main { border-color: hsl(var(--primary) / 0.45); background-color: hsl(var(--primary) / 0.12); color: hsl(var(--primary-text)); }
+
 /* ---------- Newsletter (injetada por assets/blog-db.js) ---------- */
 .newsletter {
   position: relative; overflow: hidden; margin: 48px 0 0; padding: 30px;
