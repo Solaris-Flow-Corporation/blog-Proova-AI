@@ -247,7 +247,7 @@ function renderIndex(items) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog Proova AI — Reputação Digital e SEO Local para Clínicas</title>
+  <title>Blog Proova AI — reputação digital e SEO local para clínicas</title>
   <meta name="description" content="Estratégias práticas de Google Meu Negócio, gestão de avaliações e captação de pacientes para clínicas médicas e odontológicas.">
   <link rel="canonical" href="${SITE_URL}/">
 ${headBlock("")}
