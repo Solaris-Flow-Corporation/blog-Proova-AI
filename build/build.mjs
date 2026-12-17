@@ -67,16 +67,18 @@ async function fetchRawPosts() {
 /* ------------------------- Palavras-chave do artigo ------------------------- */
 export const KW = { mainMax: 80, secondaryMax: 60, count: 8 };
 
-/** Limpa as palavras-chave vindas do banco: tipos, espaços, tamanho, duplicadas (sem diferenciar maiúsculas). */
+const foldKeyword = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Limpa as palavras-chave vindas do banco: tipos, espaços, tamanho, duplicadas (sem diferenciar acentos nem maiúsculas). */
 export function cleanKeywords(f) {
   const clean = (v, max) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max).trim() : "");
   const focus = clean(f.focusKeyword, KW.mainMax);
-  const seen = new Set(focus ? [focus.toLowerCase()] : []);
+  const seen = new Set(focus ? [foldKeyword(focus)] : []);
   const secondary = [];
   for (const raw of Array.isArray(f.secondaryKeywords) ? f.secondaryKeywords : []) {
     const k = clean(raw, KW.secondaryMax);
-    if (!k || seen.has(k.toLowerCase())) continue;
-    seen.add(k.toLowerCase());
+    if (!k || seen.has(foldKeyword(k))) continue;
+    seen.add(foldKeyword(k));
     secondary.push(k);
     if (secondary.length >= KW.count) break;
   }
