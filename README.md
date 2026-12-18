@@ -74,3 +74,13 @@ Se a leitura do banco falhar, o build **falha** (e na Vercel o deploy anterior c
 ## Chamada final (CTA)
 As páginas geradas **não têm** caixa de chamada final: a conversão fica no botão do cabeçalho e no formulário da newsletter.
 Os 3 artigos originais, escritos à mão em `artigos/`, mantêm a caixa deles (`cta-box`).
+
+## Sitemap e SEO técnico
+- O `sitemap.xml` é **gerado a cada build** (não fica no repositório): `https://blog.useproovaai.com.br/sitemap.xml`. Para ver localmente: `npm run build:local` e abra `public/sitemap.xml`.
+- Lista a home, os 3 artigos escritos à mão e **só os artigos publicados** do Firestore. Rascunhos, despublicados e slugs inválidos não entram.
+- Cada `<url>` tem só `loc` e `lastmod` (data `AAAA-MM-DD` da última atualização do artigo; na home, a mais recente do site). O Google **ignora** `priority` e `changefreq`, então não são gerados.
+- Cada URL do sitemap é o **canônico** da própria página: o gerador escreve o `<link rel="canonical">` (inclusive nos artigos escritos à mão) e ajusta a linha `Sitemap:` do `robots.txt` para o mesmo `SITE_URL`.
+- Como o sitemap é refeito no deploy, publicar, despublicar ou excluir um artigo no painel já o atualiza.
+- `npm test` valida o sitemap (formato, só publicados, canonical = URL, `lastmod`, escape de entidade, `robots.txt`).
+
+**Enviar ao Google (uma vez):** no [Search Console](https://search.google.com/search-console), na propriedade do blog (ou do domínio `useproovaai.com.br`), abra *Sitemaps*, digite `sitemap.xml` e envie. O `robots.txt` já informa o endereço aos buscadores.
