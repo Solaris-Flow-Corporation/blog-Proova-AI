@@ -277,17 +277,29 @@ ${scriptBlock("")}
 `;
 }
 
+/** Escape de entidade exigido pelo protocolo de sitemaps (valores de tag XML). */
+export const xmlEscape = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+
+/**
+ * Sitemap XML. Só `loc` e `lastmod`: o Google ignora `priority` e `changefreq` e só usa `lastmod`
+ * quando é consistentemente correto (data da última atualização significativa do artigo).
+ */
 function renderSitemap(entries) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.map((e) => `  <url>
-    <loc>${e.loc}</loc>
+    <loc>${xmlEscape(e.loc)}</loc>
     <lastmod>${e.lastmod}</lastmod>
-    <changefreq>${e.changefreq}</changefreq>
-    <priority>${e.priority}</priority>
   </url>`).join("\n")}
 </urlset>
 `;
+}
+
+/** Garante <link rel="canonical"> igual ao URL do sitemap (o Google prefere listar no sitemap a versão canônica). */
+function withCanonical(html, url) {
+  const tag = `<link rel="canonical" href="${esc(url)}">`;
+  const re = /<link[^>]+rel=["']canonical["'][^>]*>/i;
+  return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 /* ----------------------------------- Main ------------------------------------ */
@@ -311,6 +323,16 @@ async function main() {
     await cp(path.join(ROOT, item), path.join(OUT, item), { recursive: true });
   }
   await cp(path.join(ROOT, "artigos"), path.join(OUT, "artigos"), { recursive: true, filter: (src) => !src.endsWith(".json") });
+  for (const a of legacy) {
+    const file = path.join(OUT, a.href);
+    await writeFile(file, withCanonical(await readFile(file, "utf8"), `${SITE_URL}/${a.href}`), "utf8");
+  }
+  // robots.txt sempre aponta para o sitemap do SITE_URL em uso.
+  const robotsFile = path.join(OUT, "robots.txt");
+  const robots = await readFile(robotsFile, "utf8");
+  const sitemapLine = `Sitemap: ${SITE_URL}/sitemap.xml`;
+  const robotsOut = /^sitemap:.*$/im.test(robots) ? robots.replace(/^sitemap:.*$/im, sitemapLine) : `${robots.trimEnd()}\n\n${sitemapLine}`;
+  await writeFile(robotsFile, `${robotsOut.trimEnd()}\n`, "utf8");
 
   // 3) Gera a página de cada artigo publicado.
   const outDir = path.join(OUT, "artigos");
@@ -329,9 +351,12 @@ async function main() {
   const items = [...dyn, ...legacy];
   await writeFile(path.join(OUT, "index.html"), renderIndex(items), "utf8");
 
-  const sm = [{ loc: `${SITE_URL}/`, lastmod: generated[0] ? isoDay(generated[0].updatedAt) : legacy[0].lastmod, changefreq: "weekly", priority: "1.0" },
-    ...generated.map((p) => ({ loc: `${SITE_URL}/artigos/${p.slug}.html`, lastmod: isoDay(p.updatedAt), changefreq: "monthly", priority: "0.8" })),
-    ...legacy.map((a) => ({ loc: `${SITE_URL}/${a.href}`, lastmod: a.lastmod, changefreq: "monthly", priority: "0.8" }))];
+  const pages = [
+    ...generated.map((p) => ({ loc: `${SITE_URL}/artigos/${p.slug}.html`, lastmod: isoDay(p.updatedAt) })),
+    ...legacy.map((a) => ({ loc: `${SITE_URL}/${a.href}`, lastmod: a.lastmod })),
+  ];
+  const newest = pages.map((e) => e.lastmod).sort().pop(); // a home muda quando qualquer artigo muda
+  const sm = [{ loc: `${SITE_URL}/`, lastmod: newest }, ...pages];
   await writeFile(path.join(OUT, "sitemap.xml"), renderSitemap(sm), "utf8");
 
   const llmsBase = await readFile(path.join(ROOT, "conteudo/llms.base.txt"), "utf8");

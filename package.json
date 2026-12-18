@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build/build.mjs",
     "build:teste": "node build/build.mjs --fixture build/fixtures/posts.fixture.json --out .teste-saida",
-    "build:local": "node build/build.mjs --fixture build/fixtures/vazio.fixture.json"
+    "build:local": "node build/build.mjs --fixture build/fixtures/vazio.fixture.json",
+    "test": "node --test build/__tests__/sitemap.test.mjs"
   },
   "engines": {
     "node": ">=20"
